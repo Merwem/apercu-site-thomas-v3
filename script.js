@@ -35,7 +35,7 @@
       fini.className = 'fini'; titre.tabIndex = -1; b.type = 'button'; b.className = 'btn vide';
       lignes.forEach((v, k) => { const d = el('div'); d.append(el('dt', k), el('dd', v)); dl.append(d); });
       b.addEventListener('click', () => { fini.remove(); f.hidden = false; f.reset(); aVerifier[0].focus(); });
-      fini.append(titre, el('p', 'Ce site est une ébauche : rien n’a été envoyé. Voici ce que Thomas recevra.'), dl, b);
+      fini.append(titre, el('p', 'Ce site est une ébauche : rien n’a été envoyé. Voici la demande que nous recevrons.'), dl, b);
       f.hidden = true; f.after(fini); titre.focus({ preventScroll: true }); titre.scrollIntoView({ block: 'start' });
     });
     f.querySelectorAll('button').forEach(b => { b.disabled = false; });
@@ -48,4 +48,24 @@
     d.addEventListener('focusout', e => { if (e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false; });
     document.addEventListener('click', e => { if (!d.contains(e.target)) d.open = false; });
   });
+  // Avis Google : la section est reliée dès que data-lieu et data-cle sont remplis (voir page.py)
+  const avis = document.querySelector('.avis');
+  if (avis && avis.dataset.lieu && avis.dataset.cle) {
+    const { lieu, cle } = avis.dataset, el = (n, t, c) => { const x = document.createElement(n); if (t) x.textContent = t; if (c) x.className = c; return x; };
+    const lien = (t, u, c) => { const a = el('a', t, c); if (/^https:/.test(u)) a.href = u; a.target = '_blank'; a.rel = 'noopener'; return a; };
+    const etoiles = n => { const x = el('span', '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(Math.round(n)), 'etoiles'); x.setAttribute('role', 'img'); x.setAttribute('aria-label', `Note : ${n} sur 5`); return x; };
+    fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(lieu)}?fields=rating,userRatingCount,googleMapsUri,reviews&languageCode=fr&key=${encodeURIComponent(cle)}`)
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(d => {
+        if (!d.reviews || !d.reviews.length) throw 0;
+        avis.querySelector('.etat').textContent = `${String(d.rating).replace('.', ',')} sur 5, d’après ${d.userRatingCount} avis. Avis classés par pertinence, source\u00a0: Google Maps.`;
+        avis.querySelector('ul').replaceChildren(...d.reviews.slice(0, 3).map(v => {
+          const li = el('li'), a = v.authorAttribution || {}, p = el('p', '', 'auteur');
+          p.append(lien(a.displayName || 'Client Google', a.uri), lien(v.relativePublishTimeDescription || 'Voir l’avis', v.googleMapsUri));
+          li.append(etoiles(v.rating), el('p', v.text ? v.text.text : ''), p); return li;
+        }));
+        const b = avis.querySelector('.actions'); b.hidden = false;
+        b.append(lien('Voir tous les avis', d.googleMapsUri, 'btn'), lien('Laisser un avis', 'https://search.google.com/local/writereview?placeid=' + encodeURIComponent(lieu), 'btn vide'));
+      }).catch(() => { avis.hidden = true; });
+  }
 })();

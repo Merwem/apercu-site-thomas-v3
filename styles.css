@@ -94,14 +94,18 @@ dl>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:.2rem 
 dl>div:last-child{border-bottom:1px solid var(--trait)}
 dt{font-weight:800;font-size:1.15rem;line-height:1.35}
 .sombre dl>div{border-color:rgb(255 255 255/.25)}
-.sombre .deux,.pratique .deux{align-items:start}
-.pratique h2+p{margin:1rem 0 1.6rem}
+.sombre .deux{align-items:start}
 .zone{background:var(--sable)}
 .zone p{margin-top:1rem}
 .villes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.6rem;margin-top:1.4rem;font-weight:700;font-size:1.1rem}
 .villes li{padding:.6rem 0;border-top:1px solid var(--trait)}
-.carte{width:min(100%,25rem);justify-self:center}
-.carte text{font:600 19px "Albert Sans",sans-serif;fill:var(--brun)}.carte .ici{font-size:24px;font-weight:800;fill:var(--brique)}
+.carte{display:block;width:100%;height:clamp(22rem,42vw,32rem);border:0;background:var(--trait)}
+.avis .haut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1rem clamp(2rem,6vw,6rem);align-items:end;margin-bottom:clamp(1.6rem,3.4vw,2.8rem)}
+.avis ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,2.6vw,2.2rem)}
+.avis li{display:flex;flex-direction:column;gap:.8rem;background:var(--sable);padding:1.6rem}
+.etoiles{color:var(--brique);font-size:1.35rem;letter-spacing:.12em;line-height:1}
+.exemple{align-self:flex-start;background:var(--brun);color:#fff;font-size:.95rem;font-weight:700;padding:.15rem .7rem}
+.auteur{margin-top:auto;padding-top:.6rem;font-size:.95rem;color:var(--gris)}.auteur b,.auteur a{display:block;color:var(--brun);font-size:1.0625rem;font-weight:700}
 
 /* contact */
 .contact .deux{align-items:start}
@@ -165,7 +169,7 @@ footer .note{color:var(--rose);margin-top:2rem;padding-top:1.2rem;border-top:1px
  .petits{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:50em){
- .deux,.titre,.intro,.contact.complet .deux,footer>.large:first-child{grid-template-columns:minmax(0,1fr)}
+ .avis .haut,.avis ul,.deux,.titre,.intro,.contact.complet .deux,footer>.large:first-child{grid-template-columns:minmax(0,1fr)}
  .tete>.large{min-height:4.2rem}.tete .tel{display:none}
  .accueil{background:#fff}
  .vue{padding:0}.vue img{height:auto;aspect-ratio:1/.95}

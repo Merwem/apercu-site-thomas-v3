@@ -48,6 +48,25 @@
     d.addEventListener('focusout', e => { if (e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false; });
     document.addEventListener('click', e => { if (!d.contains(e.target)) d.open = false; });
   });
+  // Réalisations : toutes sur la page Réalisations, trois au plus sur chaque prestation
+  const zones = [...document.querySelectorAll('[data-realisations]')];
+  if (zones.length && window.Realisations) Realisations.liste().then(tout => zones.forEach(z => {
+    const cat = z.dataset.realisations, ul = z.querySelector('ul');
+    const montrer = liste => ul.replaceChildren(...liste.map(r => { const li = document.createElement('li'); li.append(Realisations.carte(r, cat ? 'h3' : 'h2')); return li; }));
+    const choisies = cat ? tout.filter(r => r.categorie === cat).slice(0, 3) : tout;
+    if (!choisies.length) return;
+    montrer(choisies); ul.hidden = z.hidden = false;
+    if (cat) return;
+    z.querySelector('.vide-liste').hidden = true;
+    const cats = Object.entries(Realisations.categories).filter(([k]) => tout.some(r => r.categorie === k)), f = z.querySelector('.filtres');
+    if (cats.length < 2) return;
+    f.append(...[['', 'Toutes'], ...cats].map(([k, n]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', String(!k));
+      b.addEventListener('click', () => { [...f.children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); montrer(tout.filter(r => !k || r.categorie === k)); });
+      return b;
+    }));
+    f.hidden = false;
+  })).catch(() => {});
   // Avis Google : la section est reliée dès que data-lieu et data-cle sont remplis (voir page.py)
   const avis = document.querySelector('.avis');
   if (avis && avis.dataset.lieu && avis.dataset.cle) {

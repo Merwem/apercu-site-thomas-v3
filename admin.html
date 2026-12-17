@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gérer les réalisations | Thomas Charbonnel</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#FFFFFF"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css"></head><body class="admin">
+<header><div class="tete"><div class="large"><p class="marque">Thomas Charbonnel<span>Mes réalisations</span></p><a class="lien" href="realisations.html">Voir le site</a><button type="button" class="lien" id="sortir" hidden>Se déconnecter</button></div></div>
+<p class="demo" id="demo" hidden><b>Démo.</b> Vos photos restent sur cet appareil. Les visiteurs ne les voient pas.</p></header>
+<main class="large"><noscript><p>Cette page a besoin de JavaScript.</p></noscript>
+
+<section id="v-connexion" hidden><h1>Connexion</h1><form id="f-connexion" novalidate>
+<div class="champ"><label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="current-password" aria-describedby="e-mdp a-mdp" required><p class="erreur" id="e-mdp" role="alert"></p><p class="note" id="a-mdp" hidden>Pour la démo, tapez&nbsp;: demo</p></div>
+<button class="btn">Se connecter</button></form></section>
+
+<section id="v-liste" hidden><div class="entete"><h1 tabindex="-1">Mes réalisations</h1><button type="button" class="btn" id="ajouter">Ajouter une réalisation</button></div>
+<div id="vide" hidden><p>Vous n’avez pas encore de réalisation. Ajoutez une photo avant, une photo après, et publiez.</p><button type="button" class="btn vide" id="exemple" hidden>Voir avec un exemple</button></div>
+<ul id="liste"></ul></section>
+
+<section id="v-fiche" hidden><button type="button" class="lien" id="retour">Revenir à la liste</button><h1 tabindex="-1" id="t-fiche">Ajouter une réalisation</h1>
+<div class="deux-fiche"><form id="f-fiche" novalidate>
+<fieldset><legend>Photos</legend><div class="photos-choix">
+<div class="photo" data-photo="avant"><label for="p-avant"><span class="nom">Avant <small>(facultatif)</small></span><span class="consigne">Prendre ou choisir une photo</span></label><input id="p-avant" type="file" accept="image/*" aria-describedby="e-avant"><button type="button" class="lien" hidden>Retirer la photo avant</button><p class="erreur" id="e-avant" role="alert"></p></div>
+<div class="photo" data-photo="apres"><label for="p-apres"><span class="nom">Après</span><span class="consigne">Prendre ou choisir une photo</span></label><input id="p-apres" type="file" accept="image/*" aria-describedby="e-apres"><button type="button" class="lien" hidden>Retirer la photo après</button><p class="erreur" id="e-apres" role="alert"></p></div>
+</div><button type="button" class="lien" id="inverser" hidden>Inverser avant et après</button></fieldset>
+<div class="champ"><label for="categorie">Prestation</label><select id="categorie" aria-describedby="e-categorie" required><option value="">Choisir</option><option value="peinture-interieure">Peinture intérieure</option><option value="platrerie-amenagement">Plâtrerie et aménagement d’intérieur</option><option value="revetements-de-sol">Revêtements de sol</option><option value="decoration-murale">Décoration murale</option><option value="peinture-exterieure">Peinture extérieure</option><option value="locaux-et-locations">Locaux et locations</option></select><p class="erreur" id="e-categorie" role="alert"></p></div>
+<div class="champ"><label for="titre">Titre</label><input id="titre" maxlength="80" placeholder="Ex.&nbsp;: salon repeint" aria-describedby="e-titre" required><p class="erreur" id="e-titre" role="alert"></p></div>
+<div class="champ"><label for="ville">Ville</label><input id="ville" maxlength="60" aria-describedby="e-ville" required><p class="erreur" id="e-ville" role="alert"></p></div>
+<div class="champ"><label for="texte">Description <small>(facultatif)</small></label><textarea id="texte" maxlength="500" aria-describedby="a-texte"></textarea><p class="note" id="a-texte">Deux ou trois phrases sur les travaux. N’écrivez ni le nom ni l’adresse du client.</p></div>
+<div class="champ"><div class="choix"><label><input type="checkbox" id="accord" aria-describedby="e-accord" required><span>Le client est d’accord pour publier ces photos</span></label></div><p class="erreur" id="e-accord" role="alert"></p></div>
+<p class="erreur" id="e-fiche" role="alert"></p>
+<div class="actions"><button class="btn" id="publier">Publier</button><button type="button" class="btn vide" id="masquee">Enregistrer sans publier</button></div></form>
+<aside aria-labelledby="t-apercu"><h2 id="t-apercu">Aperçu</h2><div id="apercu"></div></aside></div></section>
+</main>
+<p id="message" role="status"></p>
+<dialog id="confirmer" aria-labelledby="t-conf"><h2 id="t-conf"></h2><p id="x-conf"></p><form method="dialog" class="actions"><button class="btn" value="oui" id="b-oui"></button><button class="btn vide" value="non" autofocus>Annuler</button></form></dialog>
+<dialog id="reconnexion" aria-labelledby="t-rec"><h2 id="t-rec">Reconnectez-vous</h2><p>Votre session est terminée. Votre saisie est conservée.</p><form id="f-rec" novalidate><div class="champ"><label for="mdp2">Mot de passe</label><input id="mdp2" type="password" autocomplete="current-password" aria-describedby="e-mdp2" required><p class="erreur" id="e-mdp2" role="alert"></p></div><div class="actions"><button class="btn">Se connecter</button><button type="button" class="btn vide" id="plus-tard">Plus tard</button></div></form></dialog>
+<script src="donnees.js"></script><script src="admin.js"></script></body></html>

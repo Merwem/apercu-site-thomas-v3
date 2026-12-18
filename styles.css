@@ -1,5 +1,5 @@
 @font-face{font-family:"Albert Sans";src:url(assets/albert-sans.woff) format("woff");font-weight:100 900;font-display:swap}
-:root{--brun:#2B1712;--brique:#A2452B;--brique2:#86361F;--sable:#F3EAE0;--rose:#E9C9B6;--trait:#DCCBBD;--gris:#6A5047}
+:root{--brun:#2B1712;--brique:#A2452B;--brique2:#86361F;--sable:#F3EAE0;--rose:#E9C9B6;--trait:#DCCBBD;--gris:#6A5047;--bord:#8C7267}
 *,*::before,*::after{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:6.5rem;accent-color:var(--brique)}
 body{font:500 1.0625rem/1.6 "Albert Sans",system-ui,sans-serif;color:var(--brun);background:#fff;overflow-wrap:break-word}
@@ -120,12 +120,12 @@ form,.fini{display:grid;gap:1.2rem}
 form .note{margin:0}.contact .carton .btn{margin:0}
 label,legend{font-weight:700}small{font-size:.92em;font-weight:500;color:var(--gris)}
 .champ label{display:block;margin-bottom:.35rem}
-input:not([type=checkbox],[type=radio]),select,textarea{width:100%;min-height:3.2rem;padding:.6rem .9rem;border:1.5px solid #8C7267;border-radius:3px;background:#fff;color:var(--brun);font:inherit;caret-color:var(--brique)}
+input:not([type=checkbox],[type=radio]),select,textarea{width:100%;min-height:3.2rem;padding:.6rem .9rem;border:1.5px solid var(--bord);border-radius:3px;background:#fff;color:var(--brun);font:inherit;caret-color:var(--brique)}
 select{appearance:none;padding-right:2.6rem;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B1712' stroke-width='2.4'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") right .9rem center/1.1rem no-repeat}
-textarea{min-height:6.5rem;resize:vertical}::placeholder{color:#75604F;opacity:1}
+textarea{min-height:6.5rem;resize:vertical}::placeholder{color:var(--gris);opacity:1}
 fieldset{border:0;padding:0;min-width:0}legend{padding:0;margin-bottom:.45rem}
 .choix{display:flex;flex-wrap:wrap;gap:.5rem}
-.choix label{max-width:100%;min-width:0;display:flex;align-items:center;gap:.6rem;min-height:2.9rem;padding:.35rem .95rem .35rem .75rem;background:#fff;border:1.5px solid #8C7267;border-radius:3px;font-weight:600;cursor:pointer}
+.choix label{max-width:100%;min-width:0;display:flex;align-items:center;gap:.6rem;min-height:2.9rem;padding:.35rem .95rem .35rem .75rem;background:#fff;border:1.5px solid var(--bord);border-radius:3px;font-weight:600;cursor:pointer}
 .choix input{width:1.2rem;height:1.2rem;flex:none}
 .choix label:has(:checked){border-color:var(--brique);box-shadow:inset 0 0 0 1.5px var(--brique)}
 .choix label:has(:focus-visible){outline:3px solid var(--brique);outline-offset:3px}.choix :focus-visible{outline:0}
@@ -159,7 +159,7 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;margin-bottom:.45rem}
 .chantiers ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem clamp(1.2rem,2.6vw,2.2rem)}
 .chantiers ul+.btn{margin-top:2.2rem}
 .filtres{margin-bottom:2rem}
-.filtres button{min-height:2.9rem;padding:.35rem 1.1rem;border:1.5px solid #8C7267;border-radius:3px;background:#fff;color:var(--brun);font:inherit;font-weight:600;cursor:pointer}
+.filtres button{min-height:2.9rem;padding:.35rem 1.1rem;border:1.5px solid var(--bord);border-radius:3px;background:#fff;color:var(--brun);font:inherit;font-weight:600;cursor:pointer}
 .filtres [aria-pressed=true]{background:var(--brun);border-color:var(--brun);color:#fff}
 .vide-liste{font-size:1.15rem;border-block:1px solid var(--trait);padding-block:1.6rem;max-width:none}
 .chantier h3,.chantier h2{font-size:1.35rem;letter-spacing:-.01em;line-height:1.2;margin:1rem 0 .15rem}

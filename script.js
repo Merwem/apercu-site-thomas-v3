@@ -56,6 +56,8 @@
     const choisies = cat ? tout.filter(r => r.categorie === cat).slice(0, 3) : tout;
     if (!choisies.length) return;
     montrer(choisies); ul.hidden = z.hidden = false;
+    if (Realisations.demo) { const a = document.createElement('p'); a.className = 'essai'; a.textContent = 'Aperçu : ces réalisations sont visibles seulement sur cet appareil.'; ul.before(a); }
+    if (cat && location.hash === '#realisations') z.scrollIntoView();
     if (cat) return;
     z.querySelector('.vide-liste').hidden = true;
     const cats = Object.entries(Realisations.categories).filter(([k]) => tout.some(r => r.categorie === k)), f = z.querySelector('.filtres');

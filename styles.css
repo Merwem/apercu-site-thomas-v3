@@ -80,6 +80,7 @@ summary::-webkit-details-marker{display:none}
 .recouvre{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center}
 .recouvre>img{grid-area:1/1/2/8;width:100%;aspect-ratio:1;object-fit:cover}
 .recouvre>.carton{grid-area:1/7/2/13;z-index:1}
+@media(min-width:50.01em){.recouvre>img{aspect-ratio:auto;height:0;min-height:100%;object-position:22% 50%}.recouvre>.carton{margin-block:3rem}}
 .carton{background:var(--sable);padding:clamp(1.4rem,3.6vw,3.2rem)}
 .carton p{margin-top:1rem}.carton .btn{margin-top:1.6rem}
 
@@ -141,6 +142,7 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;margin-bottom:.45rem}
 .coches li{display:flex;gap:.9rem;padding:.85rem 0;border-top:1px solid var(--trait);font-weight:600;font-size:1.1rem}
 .coches li:last-child{border-bottom:1px solid var(--trait)}
 .coches li::before{content:"";flex:none;width:1.15rem;height:.62rem;margin-top:.42rem;border:solid var(--brique);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) scale(.85)}
+.signe{font-weight:700;font-size:1.15rem}
 /* réalisations */
 .chantiers h2{margin-bottom:2rem}.chantiers.tous{padding-top:0}
 .chantiers ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem clamp(1.2rem,2.6vw,2.2rem)}

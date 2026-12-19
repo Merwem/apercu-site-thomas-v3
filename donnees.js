@@ -3,7 +3,7 @@
    API = 'api/'   vrai site : appels au serveur décrits dans docs/admin-backend.md. */
 (() => {
   const API = '';
-  const CATEGORIES = {"peinture-interieure": "Peinture intérieure", "platrerie-amenagement": "Plâtrerie et aménagement d’intérieur", "revetements-de-sol": "Revêtements de sol", "decoration-murale": "Décoration murale", "peinture-exterieure": "Peinture extérieure", "locaux-et-locations": "Locaux et locations"};
+  const CATEGORIES = {"peinture-interieure": "Peinture intérieure", "platrerie-amenagement": "Plâtrerie et aménagement d’intérieur", "revetements-de-sol": "Revêtements de sol", "decoration-murale": "Décoration murale", "peinture-exterieure": "Peinture extérieure"};
   const erreur = (code, message) => Object.assign(new Error(message), { code });
 
   // ----- Démo, dans le navigateur

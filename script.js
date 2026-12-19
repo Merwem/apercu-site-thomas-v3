@@ -48,26 +48,27 @@
     d.addEventListener('focusout', e => { if (e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false; });
     document.addEventListener('click', e => { if (!d.contains(e.target)) d.open = false; });
   });
-  // Réalisations : toutes sur la page Réalisations, trois au plus sur chaque prestation
+  // Réalisations : rangées sous le titre de leur prestation sur la page Réalisations, trois au plus sur chaque prestation
   const zones = [...document.querySelectorAll('[data-realisations]')];
   if (zones.length && window.Realisations) Realisations.liste().then(tout => zones.forEach(z => {
-    const cat = z.dataset.realisations, ul = z.querySelector('ul');
-    const montrer = liste => ul.replaceChildren(...liste.map(r => { const li = document.createElement('li'); li.append(Realisations.carte(r, cat ? 'h3' : 'h2')); return li; }));
-    const choisies = cat ? tout.filter(r => r.categorie === cat).slice(0, 3) : tout;
-    if (!choisies.length) return;
-    montrer(choisies); ul.hidden = z.hidden = false;
-    if (Realisations.demo) { const a = document.createElement('p'); a.className = 'essai'; a.textContent = 'Aperçu : ces réalisations sont visibles seulement sur cet appareil.'; ul.before(a); }
-    if (cat && location.hash === '#realisations') z.scrollIntoView();
-    if (cat) return;
-    z.querySelector('.vide-liste').hidden = true;
-    const cats = Object.entries(Realisations.categories).filter(([k]) => tout.some(r => r.categorie === k)), f = z.querySelector('.filtres');
-    if (cats.length < 2) return;
-    f.append(...[['', 'Toutes'], ...cats].map(([k, n]) => {
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', String(!k));
-      b.addEventListener('click', () => { [...f.children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); montrer(tout.filter(r => !k || r.categorie === k)); });
-      return b;
-    }));
-    f.hidden = false;
+    const cat = z.dataset.realisations;
+    const remplir = (ul, liste) => { ul.replaceChildren(...liste.map(r => { const li = document.createElement('li'); li.append(Realisations.carte(r, 'h3', true)); return li; })); ul.hidden = false; };
+    const essai = devant => { if (!Realisations.demo) return; const a = document.createElement('p'); a.className = 'essai'; a.textContent = 'Aperçu : ces réalisations sont visibles seulement sur cet appareil.'; devant.before(a); };
+    if (cat) {
+      const liste = tout.filter(r => r.categorie === cat).slice(0, 3), ul = z.querySelector('ul');
+      if (!liste.length) return;
+      remplir(ul, liste); essai(ul); z.hidden = false;
+      if (location.hash === '#realisations') z.scrollIntoView();
+      return;
+    }
+    const groupes = Object.entries(Realisations.categories).map(([k, n]) => [n, tout.filter(r => r.categorie === k)]).filter(([, l]) => l.length);
+    if (!groupes.length) return;
+    const vide = z.querySelector('.vide-liste'); essai(vide);
+    groupes.forEach(([n, liste]) => {
+      const g = document.createElement('div'), h = document.createElement('h2'), ul = document.createElement('ul');
+      g.className = 'groupe'; h.textContent = n; remplir(ul, liste); g.append(h, ul); vide.before(g);
+    });
+    vide.hidden = true;
   })).catch(() => {});
   // Avis Google : la section est reliée dès que data-lieu et data-cle sont remplis (voir page.py)
   const avis = document.querySelector('.avis');

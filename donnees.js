@@ -66,7 +66,7 @@
   const url = p => { if (!(p instanceof Blob)) return p; if (!adresses.has(p)) adresses.set(p, URL.createObjectURL(p)); return adresses.get(p); };
   const el = (n, t, c) => { const x = document.createElement(n); if (t) x.textContent = t; if (c) x.className = c; return x; };
   const photo = (p, alt, c) => { const i = new Image(); i.decoding = 'async'; i.alt = alt; i.className = c; i.draggable = false; i.loading = 'lazy'; i.src = url(p); return i; };
-  const carte = (r, niveau = 'h3') => {
+  const carte = (r, niveau = 'h3', sansCategorie = false) => {
     const a = el('article', '', 'chantier'), f = el('div', '', 'compare');
     if (r.apres) f.append(photo(r.apres, `${r.titre}, après les travaux`, 'apres'));
     if (r.apres && r.avant) {
@@ -83,7 +83,7 @@
       f.classList.add('double');
       f.append(photo(r.avant, `${r.titre}, avant les travaux`, 'avant'), el('span', 'Avant'), el('span', 'Après'), g);
     }
-    a.append(f, el(niveau, r.titre), el('p', [CATEGORIES[r.categorie], r.ville].filter(Boolean).join(', '), 'lieu'));
+    a.append(f, el(niveau, r.titre), el('p', [!sansCategorie && CATEGORIES[r.categorie], r.ville].filter(Boolean).join(', '), 'lieu'));
     if (r.texte) a.append(el('p', r.texte, 'recit'));
     return a;
   };
